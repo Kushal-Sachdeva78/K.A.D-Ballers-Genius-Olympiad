@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <title>K.A.D Ballers robot wiring, drawn from the pin assignments in the code</title>
+  <desc>Arduino Nano: D2 and D3 to the HC-05 (SoftwareSerial, 9600 baud); D4 to D7 to the front motor pair on L298N driver 1; A0 to A3 to the rear motor pair on L298N driver 2; D9, D10 and D11 to the basket, arm and gripper servos. Power path from the Robot Design engineering book: 12 V battery to both L298N boards and a buck converter; 5 V rail to the Arduino, HC-05 and servos.</desc>
+  <defs>
+    <marker id="arrow-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="arrow-12v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrow-5v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b9770e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="880" fill="#ffffff"/>
+
+  <!-- Heading -->
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#111827">K.A.D Ballers robot: wiring drawn from the code</text>
+  <text x="40" y="72" fill="#4b5563">Pin numbers from Code/mecanumwheelrobot/mecanumwheelrobot.ino. Dashed power lines follow the Robot Design engineering book in Docs/.</text>
+
+  <!-- Signal wires: HC-05 to Nano -->
+  <g stroke="#1f3a5f" stroke-width="2" fill="none">
+    <line x1="340" y1="230" x2="458" y2="230" marker-end="url(#arrow-signal)"/>
+    <line x1="460" y1="270" x2="342" y2="270" marker-end="url(#arrow-signal)"/>
+  </g>
+  <text x="400" y="222" text-anchor="middle" font-size="11" fill="#4b5563">9600 baud</text>
+
+  <!-- Signal wires: Nano to L298N driver 1 (front pair) -->
+  <g stroke="#1f3a5f" stroke-width="2" fill="none">
+    <line x1="660" y1="200" x2="798" y2="200" marker-end="url(#arrow-signal)"/>
+    <line x1="660" y1="225" x2="798" y2="225" marker-end="url(#arrow-signal)"/>
+    <line x1="660" y1="250" x2="798" y2="250" marker-end="url(#arrow-signal)"/>
+    <line x1="660" y1="275" x2="798" y2="275" marker-end="url(#arrow-signal)"/>
+  </g>
+
+  <!-- Signal wires: Nano to L298N driver 2 (rear pair) -->
+  <g stroke="#1f3a5f" stroke-width="2" fill="none">
+    <line x1="660" y1="340" x2="798" y2="340" marker-end="url(#arrow-signal)"/>
+    <line x1="660" y1="365" x2="798" y2="365" marker-end="url(#arrow-signal)"/>
+    <line x1="660" y1="390" x2="798" y2="390" marker-end="url(#arrow-signal)"/>
+    <line x1="660" y1="415" x2="798" y2="415" marker-end="url(#arrow-signal)"/>
+  </g>
+
+  <!-- Signal wires: Nano to servos -->
+  <g stroke="#1f3a5f" stroke-width="2" fill="none">
+    <path d="M500,580 V605 H410 V628" marker-end="url(#arrow-signal)"/>
+    <path d="M560,580 V628" marker-end="url(#arrow-signal)"/>
+    <path d="M620,580 V605 H710 V628" marker-end="url(#arrow-signal)"/>
+  </g>
+
+  <!-- Driver outputs to motors (two wires each) -->
+  <g stroke="#1f3a5f" stroke-width="2" fill="none">
+    <line x1="990" y1="202" x2="1030" y2="202"/>
+    <line x1="990" y1="208" x2="1030" y2="208"/>
+    <line x1="990" y1="267" x2="1030" y2="267"/>
+    <line x1="990" y1="273" x2="1030" y2="273"/>
+    <line x1="990" y1="342" x2="1030" y2="342"/>
+    <line x1="990" y1="348" x2="1030" y2="348"/>
+    <line x1="990" y1="407" x2="1030" y2="407"/>
+    <line x1="990" y1="413" x2="1030" y2="413"/>
+  </g>
+
+  <!-- Power: 12 V (dashed red) -->
+  <g stroke="#c0392b" stroke-width="2" fill="none">
+    <line stroke-dasharray="7 5" x1="115" y1="476" x2="115" y2="508" marker-end="url(#arrow-12v)"/>
+    <line stroke-dasharray="7 5" x1="115" y1="420" x2="115" y2="398"/>
+    <line stroke-dasharray="7 5" x1="895" y1="160" x2="895" y2="178" marker-end="url(#arrow-12v)"/>
+    <line stroke-dasharray="7 5" x1="895" y1="457" x2="895" y2="437" marker-end="url(#arrow-12v)"/>
+  </g>
+  <g font-size="12" fill="#c0392b">
+    <text text-anchor="middle" x="115" y="390">12 V to both L298N drivers</text>
+    <text text-anchor="middle" x="895" y="152">12 V from the battery</text>
+    <text text-anchor="middle" x="895" y="472">12 V from the battery</text>
+  </g>
+
+  <!-- Power: 5 V rail (dashed amber) -->
+  <g stroke="#b9770e" stroke-width="2" fill="none">
+    <line stroke-dasharray="7 5" x1="190" y1="540" x2="458" y2="540" marker-end="url(#arrow-5v)"/>
+    <line stroke-dasharray="7 5" x1="265" y1="540" x2="265" y2="307" marker-end="url(#arrow-5v)"/>
+    <path stroke-dasharray="7 5" d="M300,540 V720 H710"/>
+    <line stroke-dasharray="7 5" x1="410" y1="720" x2="410" y2="692" marker-end="url(#arrow-5v)"/>
+    <line stroke-dasharray="7 5" x1="560" y1="720" x2="560" y2="692" marker-end="url(#arrow-5v)"/>
+    <line stroke-dasharray="7 5" x1="710" y1="720" x2="710" y2="692" marker-end="url(#arrow-5v)"/>
+  </g>
+  <g fill="#b9770e">
+    <circle cx="265" cy="540" r="4"/>
+    <circle cx="300" cy="540" r="4"/>
+    <circle cx="410" cy="720" r="4"/>
+    <circle cx="560" cy="720" r="4"/>
+  </g>
+  <text x="400" y="532" text-anchor="middle" font-size="12" fill="#b9770e">5 V rail</text>
+
+  <!-- HC-05 -->
+  <rect x="190" y="195" width="150" height="110" rx="8" fill="#f3eefb" stroke="#33415c" stroke-width="1.5"/>
+  <text x="240" y="245" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">HC-05</text>
+  <text x="240" y="264" text-anchor="middle" font-size="12" fill="#4b5563">Bluetooth</text>
+  <text x="332" y="234" text-anchor="end" font-size="12" fill="#111827">TXD</text>
+  <text x="332" y="274" text-anchor="end" font-size="12" fill="#111827">RXD</text>
+
+  <!-- Arduino Nano -->
+  <rect x="460" y="150" width="200" height="430" rx="10" fill="#e8f0fb" stroke="#33415c" stroke-width="1.5"/>
+  <text x="560" y="180" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Arduino Nano</text>
+  <g font-size="12" fill="#111827">
+    <text x="470" y="234">D2  RX</text>
+    <text x="470" y="274">D3  TX</text>
+    <text x="650" y="204" text-anchor="end">D4</text>
+    <text x="650" y="229" text-anchor="end">D5</text>
+    <text x="650" y="254" text-anchor="end">D6</text>
+    <text x="650" y="279" text-anchor="end">D7</text>
+    <text x="650" y="344" text-anchor="end">A0</text>
+    <text x="650" y="369" text-anchor="end">A1</text>
+    <text x="650" y="394" text-anchor="end">A2</text>
+    <text x="650" y="419" text-anchor="end">A3</text>
+    <text x="500" y="570" text-anchor="middle">D9</text>
+    <text x="560" y="570" text-anchor="middle">D10</text>
+    <text x="620" y="570" text-anchor="middle">D11</text>
+  </g>
+  <text x="470" y="292" font-size="11" fill="#4b5563">SoftwareSerial(2, 3)</text>
+
+  <!-- L298N driver 1 (front pair) -->
+  <rect x="800" y="180" width="190" height="115" rx="8" fill="#fdf2e9" stroke="#33415c" stroke-width="1.5"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#111827">
+    <text x="810" y="204">FL_IN1</text>
+    <text x="810" y="229">FL_IN2</text>
+    <text x="810" y="254">FR_IN1</text>
+    <text x="810" y="279">FR_IN2</text>
+  </g>
+  <text x="935" y="228" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">L298N</text>
+  <text x="935" y="247" text-anchor="middle" font-size="12" fill="#111827">driver 1</text>
+  <text x="935" y="265" text-anchor="middle" font-size="12" fill="#4b5563">front pair</text>
+
+  <!-- L298N driver 2 (rear pair) -->
+  <rect x="800" y="320" width="190" height="115" rx="8" fill="#fdf2e9" stroke="#33415c" stroke-width="1.5"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#111827">
+    <text x="810" y="344">BL_IN1</text>
+    <text x="810" y="369">BL_IN2</text>
+    <text x="810" y="394">BR_IN1</text>
+    <text x="810" y="419">BR_IN2</text>
+  </g>
+  <text x="935" y="368" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">L298N</text>
+  <text x="935" y="387" text-anchor="middle" font-size="12" fill="#111827">driver 2</text>
+  <text x="935" y="405" text-anchor="middle" font-size="12" fill="#4b5563">rear pair</text>
+
+  <!-- Motors -->
+  <g fill="#ffffff" stroke="#33415c" stroke-width="1.5">
+    <rect x="1030" y="180" width="140" height="50" rx="8"/>
+    <rect x="1030" y="245" width="140" height="50" rx="8"/>
+    <rect x="1030" y="320" width="140" height="50" rx="8"/>
+    <rect x="1030" y="385" width="140" height="50" rx="8"/>
+  </g>
+  <g fill="#111827">
+    <text text-anchor="middle" x="1100" y="202">Front-left motor</text>
+    <text text-anchor="middle" x="1100" y="267">Front-right motor</text>
+    <text text-anchor="middle" x="1100" y="342">Back-left motor</text>
+    <text text-anchor="middle" x="1100" y="407">Back-right motor</text>
+  </g>
+  <g font-size="11" fill="#4b5563">
+    <text text-anchor="middle" x="1100" y="219">12 V gearmotor</text>
+    <text text-anchor="middle" x="1100" y="284">12 V gearmotor</text>
+    <text text-anchor="middle" x="1100" y="359">12 V gearmotor</text>
+    <text text-anchor="middle" x="1100" y="424">12 V gearmotor</text>
+  </g>
+
+  <!-- Servos -->
+  <g fill="#eef7ee" stroke="#33415c" stroke-width="1.5">
+    <rect x="340" y="630" width="140" height="60" rx="8"/>
+    <rect x="490" y="630" width="140" height="60" rx="8"/>
+    <rect x="640" y="630" width="140" height="60" rx="8"/>
+  </g>
+  <g font-weight="700" fill="#111827">
+    <text text-anchor="middle" x="410" y="656">Basket servo</text>
+    <text text-anchor="middle" x="560" y="656">Arm servo</text>
+    <text text-anchor="middle" x="710" y="656">Gripper servo</text>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="11" fill="#4b5563">
+    <text text-anchor="middle" x="410" y="676">ballHolderServo</text>
+    <text text-anchor="middle" x="560" y="676">ballArmServo</text>
+    <text text-anchor="middle" x="710" y="676">gripperServo</text>
+  </g>
+
+  <!-- Power blocks -->
+  <rect x="40" y="420" width="150" height="56" rx="8" fill="#fdecea" stroke="#33415c" stroke-width="1.5"/>
+  <text x="115" y="453" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">12 V battery</text>
+  <rect x="40" y="510" width="150" height="60" rx="8" fill="#fff5e0" stroke="#33415c" stroke-width="1.5"/>
+  <text x="115" y="536" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Buck converter</text>
+  <text x="115" y="555" text-anchor="middle" font-size="12" fill="#4b5563">12 V to 5 V</text>
+
+  <!-- Legend -->
+  <rect x="830" y="515" width="340" height="140" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+  <text x="845" y="538" font-weight="700" fill="#111827">Key</text>
+  <line x1="845" y1="560" x2="895" y2="560" stroke="#1f3a5f" stroke-width="2"/>
+  <text x="907" y="564" fill="#111827">Signal: pin number set in the code</text>
+  <line x1="845" y1="586" x2="895" y2="586" stroke="#1f3a5f" stroke-width="2"/>
+  <line x1="845" y1="592" x2="895" y2="592" stroke="#1f3a5f" stroke-width="2"/>
+  <text x="907" y="593" fill="#111827">Driver output to a motor (two wires)</text>
+  <line x1="845" y1="614" x2="895" y2="614" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="907" y="618" fill="#111827">12 V power (engineering book)</text>
+  <line x1="845" y1="638" x2="895" y2="638" stroke="#b9770e" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="907" y="642" fill="#111827">5 V power (engineering book)</text>
+
+  <!-- Notes -->
+  <g fill="#374151">
+    <text x="40" y="768" font-weight="700" fill="#111827">Notes</text>
+    <text x="40" y="790">• The code does not say which L298N or which channel drives each motor. It groups the pins into a front pair (D4 to D7) and a rear pair</text>
+    <text x="52" y="808">(A0 to A3), so each pair is drawn on its own driver.</text>
+    <text x="40" y="830">• The code drives no ENA or ENB pins (direction only, no speed control), so they are not drawn.</text>
+    <text x="40" y="852">• The engineering book names the power rails and a common ground but not the terminals, so power lines end at each block, not at a pin.</text>
+  </g>
+</svg>

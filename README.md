@@ -3,7 +3,6 @@ Phone-driven mecanum robot built for the GENIUS Olympiad (finalist): Arduino cod
 ```bash
 git clone https://github.com/Kushal-Sachdeva78/K.A.D-Ballers-Genius-Olympiad
 ```
-<!-- DEMO: add a 5-10 s GIF of the robot driving, save as docs/demo.gif, then replace this line with ![robot demo](docs/demo.gif) -->
 
 A tele-operated, four-wheel mecanum robot built by Team K.A.D Ballers for the GENIUS Olympiad robotics competition (GENIUS Robotics, Genie Firefighter 2026 game). The robot's chassis and mechanical parts are fully 3D printed in PETG, and it is driven over Bluetooth, using a three-servo manipulator to clear debris and place water gel cubes in the game's fire zone.
 
@@ -19,6 +18,7 @@ This project qualified as a GENIUS Olympiad finalist. The team did not attend th
 
 - **Team name**: K.A.D Ballers
 - **Members**: Kushal Sachdeva, Darsh Goel, Aaryan Singhania
+- **Who did what**: electronics and code, Kushal Sachdeva; CAD in SolidWorks, Aaryan Singhania; assembly, Darsh Goel
 - **School**: Vasant Valley School, Delhi, India
 
 ## Submission video
@@ -45,6 +45,16 @@ The Genie Firefighter game requires removing debris (tennis balls) from the safe
 | Power | 12V battery with a buck converter to 5V for logic and servos |
 | Chassis and parts | Fully 3D printed in PETG (SolidWorks sources and STL exports included) |
 
+### Wiring
+
+Drawn from the pin assignments in [`mecanumwheelrobot.ino`](Code/mecanumwheelrobot/mecanumwheelrobot.ino):
+D2 and D3 for the HC-05 (SoftwareSerial, 9600 baud), D4 to D7 and A0 to A3 for the motor direction inputs
+on the two L298N drivers, and D9, D10 and D11 for the basket, arm and gripper servos. The dashed power
+lines follow the Robot Design engineering book in `Docs/`. The code does not say which driver channel
+carries which motor, so the diagram groups them as the code does: front pair and rear pair.
+
+![Wiring diagram drawn from the code: Arduino Nano, HC-05, two L298N drivers, four 12 V gearmotors, three servos, 12 V battery and buck converter](Docs/wiring-diagram.svg)
+
 ## Driver command map
 
 | Movement | Key | Manipulator | Key |
@@ -61,7 +71,8 @@ Code/mecanumwheelrobot/   # Arduino sketch: drive kinematics, servo control, Blu
 3D Models/                # SolidWorks part files (.SLDPRT) with printable STL exports,
                           # plus the full assembled robot model
 Photos/                   # Build, wiring, testing, and final robot photos
-Docs/                     # Engineering books (Robot Design and Programming) as PDFs
+Docs/                     # Engineering books (Robot Design and Programming) as PDFs,
+                          # plus the wiring diagram (wiring-diagram.svg)
 ```
 
 ## How to run
